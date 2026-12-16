@@ -1,0 +1,28 @@
+{
+  "name": "byclothes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate --schema apps/backend/prisma/schema.prisma",
+    "build": "npm run generate && vite build --config apps/frontend/vite.config.js",
+    "start": "node --env-file-if-exists=.env apps/backend/app/index.js",
+    "dev": "npm run generate && npm start -- --dev",
+    "test": "node --env-file-if-exists=.env --test apps/backend/tests/*.test.js",
+    "smoke": "node apps/frontend/e2e/browser.js",
+    "ml": "cd apps/ml && python3 -m uvicorn app.main:app --port 8001",
+    "db:up": "docker compose up -d --wait database",
+    "db:stop": "docker compose stop database",
+    "db:migrate": "prisma migrate deploy",
+    "db:import": "node --env-file-if-exists=.env apps/backend/prisma/import-sqlite.js",
+    "db:env": "node apps/backend/prisma/setup-env.js"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "vite": "^8.3.8"
+  },
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend",
+    "packages/*"
+  ]
+}

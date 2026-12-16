@@ -1,0 +1,18 @@
+{
+  "name": "@byclothes/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^6.30.6",
+    "@byclothes/ui": "*",
+    "@byclothes/contract": "*"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.4"
+  }
+}

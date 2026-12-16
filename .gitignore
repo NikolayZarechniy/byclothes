@@ -1,0 +1,24 @@
+node_modules/
+dist/
+data/
+.env
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+apps/ml/models/*
+!apps/ml/models/.gitkeep
+apps/ml/training/datasets/
+apps/ml/training/runs/
+
+# Local secrets, model weights and logs
+.env.*
+!.env.example
+*.pem
+*.key
+*.gguf
+*.safetensors
+*.log
+
+# Separate ML repository: NikolayZarechniy/byclothes-ms
+/ms/

@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id
+  name      String   @default("")
+  styles    String[] @default([])
+  onboarded Boolean  @default(false)
+  items     Item[]
+  outfits   Outfit[]
+
+  @@map("users")
+}
+
+model Item {
+  id       String       @id
+  owner    String
+  user     User         @relation(fields: [owner], references: [id], onDelete: Cascade)
+  name     String
+  category String
+  color    String
+  photo    String?
+  created  DateTime     @default(now()) @db.Timestamptz(3)
+  looks    OutfitItem[]
+
+  @@index([owner, created])
+  @@map("items")
+}
+
+model Outfit {
+  id      String       @id
+  owner   String
+  user    User         @relation(fields: [owner], references: [id], onDelete: Cascade)
+  title   String
+  style   String
+  created DateTime     @default(now()) @db.Timestamptz(3)
+  entries OutfitItem[]
+
+  @@index([owner, created])
+  @@map("outfits")
+}
+
+model OutfitItem {
+  outfitId String
+  itemId   String
+  position Int
+  outfit   Outfit @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  item     Item   @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([outfitId, itemId])
+  @@unique([outfitId, position])
+  @@index([itemId])
+  @@map("outfit_items")
+}
